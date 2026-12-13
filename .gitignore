@@ -1,0 +1,22 @@
+# Local captures, rendered previews and per-session records
+/font-samples/*/
+!/font-samples/benchmark/
+!/font-samples/reference/
+!/font-samples/source-han-1.000/
+/previous/
+*.zip
+*.dpapi
+*.log
+*.ttf
+!/test/fixtures/outline.ttf
+*.woff
+*.woff2
+*.har
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db

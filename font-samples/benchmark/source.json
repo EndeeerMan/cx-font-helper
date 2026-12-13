@@ -1,0 +1,130 @@
+{
+  "scope": "Adobe Source Han Sans CN Normal 1.000 的 7027 个参考码点。每个码点等权，未使用网页字体或真实题目。",
+  "method": "按原始 CID 轮廓转为二次曲线，误差上限 1 字体单位，保留原字宽和 xMin。用 1000 UPM 临时字体在 Chrome Canvas 重新渲染私用区字形，再由 rankGlyph 与 FRB2 全表比较。",
+  "limitations": "候选集合预先包含正确码点。未覆盖表外字、超星轮廓扰动、其他字重、页面提取与不同系统的光栅化差异。",
+  "labels": {
+    "correct": "采纳正确",
+    "wrong": "采纳错误",
+    "abstained": "未采纳",
+    "blank": "空白或未达墨迹阈值"
+  },
+  "metrics": "四种结果互斥。noPixels 是 blank 中无像素的子集。candidateCorrect 含未采纳的正确首选。acceptedCoverage 为采纳数除以总数，acceptedPrecision 为采纳正确数除以采纳数，correctFraction 为采纳正确数除以总数。",
+  "csv": "source.csv",
+  "notes": "参考序号从 1 开始。CSV 中可能触发表格公式的字符已加前置单引号，以码点为准。",
+  "sha256": {
+    "source": "d1d0a0bc93ee2367733902810410322dc58a42cef0b7eb2926a98801cba39a74",
+    "cmap": "62910ecb736a8ea0c8103da1a0a71f07be305f4e44f6207a9d909b030e6162e9",
+    "temporaryTTF": "33b9c2598f5c90b88ec127558c2b390c36dabd6de97c82df462b057325410909",
+    "reference": "ccd62711c2b401b8c851c28fd51b9903f14fb9d10ee6bae2c043eb51cf05ec4f",
+    "recognizer": "9d75897745b55cb50855fd9499203df5a0eee8fa4466fbdc74dbc83c5f641b06",
+    "csv": "3ec4c7d2bf95444479c2556845d1256aa1bd4b41e65cf13815eefe65f9587864"
+  },
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "fontTools": "4.67.0",
+  "counts": {
+    "total": 7027,
+    "correct": 7003,
+    "wrong": 3,
+    "abstained": 21,
+    "blank": 0,
+    "noPixels": 0,
+    "candidateCorrect": 7018,
+    "accepted": 7006,
+    "acceptedCoverage": 0.997012,
+    "acceptedPrecision": 0.999572,
+    "correctFraction": 0.996585
+  },
+  "groups": {
+    "ASCII": {
+      "total": 94,
+      "correct": 91,
+      "wrong": 0,
+      "abstained": 3,
+      "blank": 0,
+      "noPixels": 0,
+      "candidateCorrect": 94,
+      "accepted": 91,
+      "acceptedCoverage": 0.968085,
+      "acceptedPrecision": 1.0,
+      "correctFraction": 0.968085
+    },
+    "其他标点": {
+      "total": 8,
+      "correct": 7,
+      "wrong": 1,
+      "abstained": 0,
+      "blank": 0,
+      "noPixels": 0,
+      "candidateCorrect": 7,
+      "accepted": 8,
+      "acceptedCoverage": 1.0,
+      "acceptedPrecision": 0.875,
+      "correctFraction": 0.875
+    },
+    "中日韩符号和标点": {
+      "total": 61,
+      "correct": 60,
+      "wrong": 0,
+      "abstained": 1,
+      "blank": 0,
+      "noPixels": 0,
+      "candidateCorrect": 61,
+      "accepted": 60,
+      "acceptedCoverage": 0.983607,
+      "acceptedPrecision": 1.0,
+      "correctFraction": 0.983607
+    },
+    "汉字": {
+      "total": 6763,
+      "correct": 6748,
+      "wrong": 2,
+      "abstained": 13,
+      "blank": 0,
+      "noPixels": 0,
+      "candidateCorrect": 6758,
+      "accepted": 6750,
+      "acceptedCoverage": 0.998078,
+      "acceptedPrecision": 0.999704,
+      "correctFraction": 0.997782
+    },
+    "全角和半角形式": {
+      "total": 101,
+      "correct": 97,
+      "wrong": 0,
+      "abstained": 4,
+      "blank": 0,
+      "noPixels": 0,
+      "candidateCorrect": 98,
+      "accepted": 97,
+      "acceptedCoverage": 0.960396,
+      "acceptedPrecision": 1.0,
+      "correctFraction": 0.960396
+    }
+  },
+  "acceptedErrors": [
+    {
+      "index": 95,
+      "group": "其他标点",
+      "expected": "U+00B7",
+      "candidate": "U+302E",
+      "status": "wrong",
+      "empty": false
+    },
+    {
+      "index": 2612,
+      "group": "汉字",
+      "expected": "U+6751",
+      "candidate": "U+886C",
+      "status": "wrong",
+      "empty": false
+    },
+    {
+      "index": 2856,
+      "group": "汉字",
+      "expected": "U+6A3D",
+      "candidate": "U+6499",
+      "status": "wrong",
+      "empty": false
+    }
+  ]
+}

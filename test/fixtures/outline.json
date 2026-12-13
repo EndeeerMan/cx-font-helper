@@ -1,0 +1,286 @@
+{
+  "expected": "方舟载梦行千里一程山水满船星",
+  "sha256": "34c36ed06c7eca18b42a0ae83edbac057298cc1a5948dcee247abafa4b5af61b",
+  "description": "Modified from Adobe Source Han Sans CN Normal 1.000. Test subset of 14 glyphs converted to quadratic curves and remapped to U+E100..U+E10D.",
+  "copyright": "Copyright 2014 Adobe Systems Incorporated. All Rights Reserved.",
+  "trademark": "Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.",
+  "source": "https://github.com/adobe-fonts/source-han-sans/tree/1.000",
+  "fontLicense": "Apache-2.0",
+  "rows": [
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E100",
+      "glyphId": 1,
+      "glyphName": "uniE100",
+      "decoded": "方",
+      "decodedCodePoint": "U+65B9",
+      "sourceCID": 20528,
+      "candidates": [
+        "⽅",
+        "方"
+      ],
+      "subsetPoints": 23,
+      "sourcePoints": 23,
+      "commonPoints": 23,
+      "jaccard": 1.0,
+      "nextJaccard": 0.026316,
+      "referenceRow": 2466,
+      "subsetAnchorHash": "61d2906f8c8214831e875786190beccc3dc553245333062739e442291bf12f9c"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E101",
+      "glyphId": 2,
+      "glyphName": "uniE101",
+      "decoded": "舟",
+      "decodedCodePoint": "U+821F",
+      "sourceCID": 33725,
+      "candidates": [
+        "⾈",
+        "舟"
+      ],
+      "subsetPoints": 38,
+      "sourcePoints": 38,
+      "commonPoints": 38,
+      "jaccard": 1.0,
+      "nextJaccard": 0.017699,
+      "referenceRow": 4784,
+      "subsetAnchorHash": "75806111268b71c650864963593c3978b7a2b518a65c5e5c8864add1e239cec3"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E102",
+      "glyphId": 3,
+      "glyphName": "uniE102",
+      "decoded": "载",
+      "decodedCodePoint": "U+8F7D",
+      "sourceCID": 40127,
+      "candidates": [
+        "载"
+      ],
+      "subsetPoints": 71,
+      "sourcePoints": 71,
+      "commonPoints": 71,
+      "jaccard": 1.0,
+      "nextJaccard": 0.062069,
+      "referenceRow": 5823,
+      "subsetAnchorHash": "c895c101555b67a7b883514ef97e1b64b48a18c22658616a8378cd3a7d1a9a53"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E103",
+      "glyphId": 4,
+      "glyphName": "uniE103",
+      "decoded": "梦",
+      "decodedCodePoint": "U+68A6",
+      "sourceCID": 21760,
+      "candidates": [
+        "梦"
+      ],
+      "subsetPoints": 52,
+      "sourcePoints": 52,
+      "commonPoints": 52,
+      "jaccard": 1.0,
+      "nextJaccard": 0.036364,
+      "referenceRow": 2754,
+      "subsetAnchorHash": "b81c693e9d4f261fb856b77c67d5d43e542dc8de624146db461ba850cf494496"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E104",
+      "glyphId": 5,
+      "glyphName": "uniE104",
+      "decoded": "行",
+      "decodedCodePoint": "U+884C",
+      "sourceCID": 36964,
+      "candidates": [
+        "⾏",
+        "行",
+        "行"
+      ],
+      "subsetPoints": 28,
+      "sourcePoints": 28,
+      "commonPoints": 28,
+      "jaccard": 1.0,
+      "nextJaccard": 0.025641,
+      "referenceRow": 5326,
+      "subsetAnchorHash": "5464fae615294fa3a402ccbb119db66720044f1c5ae82ecde5aa9659b8cc2a03"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E105",
+      "glyphId": 6,
+      "glyphName": "uniE105",
+      "decoded": "千",
+      "decodedCodePoint": "U+5343",
+      "sourceCID": 12074,
+      "candidates": [
+        "千"
+      ],
+      "subsetPoints": 16,
+      "sourcePoints": 16,
+      "commonPoints": 16,
+      "jaccard": 1.0,
+      "nextJaccard": 0.029412,
+      "referenceRow": 719,
+      "subsetAnchorHash": "18fd95d12ac9f917d156526ad5a9dbf84751cf6a0eff48135a7f5609f68c1f8a"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E106",
+      "glyphId": 7,
+      "glyphName": "uniE106",
+      "decoded": "里",
+      "decodedCodePoint": "U+91CC",
+      "sourceCID": 41341,
+      "candidates": [
+        "⾥",
+        "里",
+        "里"
+      ],
+      "subsetPoints": 36,
+      "sourcePoints": 36,
+      "commonPoints": 36,
+      "jaccard": 1.0,
+      "nextJaccard": 0.030928,
+      "referenceRow": 6084,
+      "subsetAnchorHash": "e56c82af27413374791684018693796db83ca49d2fde9d4d563347f5ab00b873"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E107",
+      "glyphId": 8,
+      "glyphName": "uniE107",
+      "decoded": "一",
+      "decodedCodePoint": "U+4E00",
+      "sourceCID": 9831,
+      "candidates": [
+        "⼀",
+        "一"
+      ],
+      "subsetPoints": 4,
+      "sourcePoints": 4,
+      "commonPoints": 4,
+      "jaccard": 1.0,
+      "nextJaccard": 0.022222,
+      "referenceRow": 164,
+      "subsetAnchorHash": "4c5d7c8c85f1c1350036aed9f63bbe12a628ff4aaee825adcb90f5b50f8679c0"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E108",
+      "glyphId": 9,
+      "glyphName": "uniE108",
+      "decoded": "程",
+      "decodedCodePoint": "U+7A0B",
+      "sourceCID": 29584,
+      "candidates": [
+        "程"
+      ],
+      "subsetPoints": 51,
+      "sourcePoints": 51,
+      "commonPoints": 51,
+      "jaccard": 1.0,
+      "nextJaccard": 0.190476,
+      "referenceRow": 4123,
+      "subsetAnchorHash": "b869f383224403875663287d296cf24d2f42c78fd37b93cfad50f2d2fe812941"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E109",
+      "glyphId": 10,
+      "glyphName": "uniE109",
+      "decoded": "山",
+      "decodedCodePoint": "U+5C71",
+      "sourceCID": 16331,
+      "candidates": [
+        "⼭",
+        "山"
+      ],
+      "subsetPoints": 14,
+      "sourcePoints": 14,
+      "commonPoints": 14,
+      "jaccard": 1.0,
+      "nextJaccard": 0.04878,
+      "referenceRow": 1616,
+      "subsetAnchorHash": "84922d1dcf8d36e52012693b2222557359d897253eb9ce532c500beacff8f5b6"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E10A",
+      "glyphId": 11,
+      "glyphName": "uniE10A",
+      "decoded": "水",
+      "decodedCodePoint": "U+6C34",
+      "sourceCID": 23440,
+      "candidates": [
+        "⽔",
+        "水"
+      ],
+      "subsetPoints": 24,
+      "sourcePoints": 24,
+      "commonPoints": 24,
+      "jaccard": 1.0,
+      "nextJaccard": 0.021277,
+      "referenceRow": 2978,
+      "subsetAnchorHash": "aa967d9bce0c8982ca5c091227731457fc29b643a39fa117cd43466568b33a19"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E10B",
+      "glyphId": 12,
+      "glyphName": "uniE10B",
+      "decoded": "满",
+      "decodedCodePoint": "U+6EE1",
+      "sourceCID": 24536,
+      "candidates": [
+        "满"
+      ],
+      "subsetPoints": 72,
+      "sourcePoints": 72,
+      "commonPoints": 72,
+      "jaccard": 1.0,
+      "nextJaccard": 0.045455,
+      "referenceRow": 3269,
+      "subsetAnchorHash": "91fe0bd375434de0d8c691d18d3da898baad58b00a3a788217c7824af1187813"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E10C",
+      "glyphId": 13,
+      "glyphName": "uniE10C",
+      "decoded": "船",
+      "decodedCodePoint": "U+8239",
+      "sourceCID": 33786,
+      "candidates": [
+        "船"
+      ],
+      "subsetPoints": 62,
+      "sourcePoints": 62,
+      "commonPoints": 62,
+      "jaccard": 1.0,
+      "nextJaccard": 0.027273,
+      "referenceRow": 4802,
+      "subsetAnchorHash": "6048d67fb184dea3b7c4406ce8d60fe680a1319b06c77d6999fb9bc7294e12f3"
+    },
+    {
+      "encoded": "",
+      "encodedCodePoint": "U+E10D",
+      "glyphId": 14,
+      "glyphName": "uniE10D",
+      "decoded": "星",
+      "decodedCodePoint": "U+661F",
+      "sourceCID": 20708,
+      "candidates": [
+        "星"
+      ],
+      "subsetPoints": 40,
+      "sourcePoints": 40,
+      "commonPoints": 40,
+      "jaccard": 1.0,
+      "nextJaccard": 0.030303,
+      "referenceRow": 2510,
+      "subsetAnchorHash": "6f251d9aa15e0f434295502386166dcbef76b6aeac1d820e7b808b19071d4fe7"
+    }
+  ]
+}

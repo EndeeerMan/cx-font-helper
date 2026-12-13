@@ -1,0 +1,228 @@
+{
+  "scope": "OCS FRB2 参考表内部自检。未使用超星实际加密字体，不是密文映射字典，也不代表实测识别准确率。",
+  "method": "将每行的 16×16 和 24×24 原始网格按高位在前展开为 0 或 255，交给同一版 rankGlyph 在完整参考表内自匹配。",
+  "interpretation": "通过要求候选正确且被认可。候选不一致包含未采纳的候选，可靠误认单独统计。重复组可重叠。",
+  "csv": "full-reference.csv",
+  "csvNotes": "参考序号从 1 开始。CSV 第一行为表头。为防止表格公式执行，危险起始字符已前置单引号，以码点为准。",
+  "sha256": {
+    "reference": "ccd62711c2b401b8c851c28fd51b9903f14fb9d10ee6bae2c043eb51cf05ec4f",
+    "recognizer": "9d75897745b55cb50855fd9499203df5a0eee8fa4466fbdc74dbc83c5f641b06",
+    "csv": "1cd6c59ef55bfa54226b366436d87de6139f6c779dd546b228b2bc73daf45849"
+  },
+  "counts": {
+    "total": 7027,
+    "reliableCorrect": 7025,
+    "reliableWrong": 0,
+    "abstained": 2,
+    "noCandidate": 0,
+    "unreliableCandidate": 2,
+    "candidateMismatch": 1
+  },
+  "duplicates": {
+    "codePoint": {
+      "unique": 7027,
+      "duplicateGroups": 0,
+      "affectedRows": 0,
+      "groups": []
+    },
+    "coarse16": {
+      "unique": 7018,
+      "duplicateGroups": 8,
+      "affectedRows": 17,
+      "groups": [
+        [
+          {
+            "index": 40,
+            "csvLine": 41,
+            "codePoint": "U+0048",
+            "character": "H"
+          },
+          {
+            "index": 6966,
+            "csvLine": 6967,
+            "codePoint": "U+FF28",
+            "character": "Ｈ"
+          }
+        ],
+        [
+          {
+            "index": 52,
+            "csvLine": 53,
+            "codePoint": "U+0054",
+            "character": "T"
+          },
+          {
+            "index": 6978,
+            "csvLine": 6979,
+            "codePoint": "U+FF34",
+            "character": "Ｔ"
+          }
+        ],
+        [
+          {
+            "index": 73,
+            "csvLine": 74,
+            "codePoint": "U+0069",
+            "character": "i"
+          },
+          {
+            "index": 6999,
+            "csvLine": 7000,
+            "codePoint": "U+FF49",
+            "character": "ｉ"
+          }
+        ],
+        [
+          {
+            "index": 130,
+            "csvLine": 131,
+            "codePoint": "U+301C",
+            "character": "〜"
+          },
+          {
+            "index": 7020,
+            "csvLine": 7021,
+            "codePoint": "U+FF5E",
+            "character": "～"
+          }
+        ],
+        [
+          {
+            "index": 146,
+            "csvLine": 147,
+            "codePoint": "U+302E",
+            "character": "〮"
+          },
+          {
+            "index": 7027,
+            "csvLine": 7028,
+            "codePoint": "U+FF65",
+            "character": "･"
+          }
+        ],
+        [
+          {
+            "index": 192,
+            "csvLine": 193,
+            "codePoint": "U+4E28",
+            "character": "丨"
+          },
+          {
+            "index": 7018,
+            "csvLine": 7019,
+            "codePoint": "U+FF5C",
+            "character": "｜"
+          }
+        ],
+        [
+          {
+            "index": 545,
+            "csvLine": 546,
+            "codePoint": "U+5192",
+            "character": "冒"
+          },
+          {
+            "index": 6448,
+            "csvLine": 6449,
+            "codePoint": "U+96EA",
+            "character": "雪"
+          },
+          {
+            "index": 6452,
+            "csvLine": 6453,
+            "codePoint": "U+96F7",
+            "character": "雷"
+          }
+        ],
+        [
+          {
+            "index": 2502,
+            "csvLine": 2503,
+            "codePoint": "U+660C",
+            "character": "昌"
+          },
+          {
+            "index": 2544,
+            "csvLine": 2545,
+            "codePoint": "U+6676",
+            "character": "晶"
+          }
+        ]
+      ]
+    },
+    "fine24": {
+      "unique": 7026,
+      "duplicateGroups": 1,
+      "affectedRows": 2,
+      "groups": [
+        [
+          {
+            "index": 130,
+            "csvLine": 131,
+            "codePoint": "U+301C",
+            "character": "〜"
+          },
+          {
+            "index": 7020,
+            "csvLine": 7021,
+            "codePoint": "U+FF5E",
+            "character": "～"
+          }
+        ]
+      ]
+    },
+    "combined": {
+      "unique": 7026,
+      "duplicateGroups": 1,
+      "affectedRows": 2,
+      "groups": [
+        [
+          {
+            "index": 130,
+            "csvLine": 131,
+            "codePoint": "U+301C",
+            "character": "〜"
+          },
+          {
+            "index": 7020,
+            "csvLine": 7021,
+            "codePoint": "U+FF5E",
+            "character": "～"
+          }
+        ]
+      ]
+    }
+  },
+  "review": [
+    {
+      "index": 130,
+      "csvLine": 131,
+      "codePoint": "U+301C",
+      "character": "〜",
+      "status": "不可靠，未采纳",
+      "candidate": {
+        "codePoint": "U+301C",
+        "character": "〜"
+      },
+      "reliable": false,
+      "candidateMatches": true,
+      "gap": 0,
+      "jointGap": 0
+    },
+    {
+      "index": 7020,
+      "csvLine": 7021,
+      "codePoint": "U+FF5E",
+      "character": "～",
+      "status": "不可靠，未采纳",
+      "candidate": {
+        "codePoint": "U+301C",
+        "character": "〜"
+      },
+      "reliable": false,
+      "candidateMatches": false,
+      "gap": 0,
+      "jointGap": 0
+    }
+  ]
+}

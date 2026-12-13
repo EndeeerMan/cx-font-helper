@@ -1,0 +1,37 @@
+{
+  "scope": "用同一份临时合成 TTF 对比脚本和离线轮廓法。源字形与轮廓索引同源，仅测试对重编码和曲线转换的适应性。",
+  "note": "未改动油猴。review.csv 仅列出原脚本采纳错误或未采纳的样本。原脚本首选包括拒绝采纳的候选。",
+  "fontSha256": "33b9c2598f5c90b88ec127558c2b390c36dabd6de97c82df462b057325410909",
+  "baseline": {
+    "total": 7027,
+    "correct": 7003,
+    "wrong": 3,
+    "abstained": 21,
+    "blank": 0,
+    "noPixels": 0,
+    "candidateCorrect": 7018,
+    "accepted": 7006,
+    "acceptedCoverage": 0.997012,
+    "acceptedPrecision": 0.999572,
+    "correctFraction": 0.996585
+  },
+  "outline": {
+    "total": 7027,
+    "correct": 6990,
+    "wrong": 0,
+    "abstained": 37
+  },
+  "outlineOnBaselineExceptions": {
+    "total": 24,
+    "correct": 20,
+    "wrong": 0,
+    "abstained": 4
+  },
+  "simulation": "先采纳离线轮廓匹配，未通过时再使用现有脚本已采纳的结果。只作离线对照。",
+  "outlineFirst": {
+    "total": 7027,
+    "correct": 7023,
+    "wrong": 0,
+    "abstained": 4
+  }
+}

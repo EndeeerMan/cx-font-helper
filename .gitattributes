@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.bin binary
+*.ttf binary
+*.csv -text whitespace=cr-at-eol
+font-samples/source-han-1.000/cidfont.ps.CN binary
+font-samples/source-han-1.000/UniSourceHanSansCN-UTF32-H -text
+font-samples/source-han-1.000/LICENSE.txt -text
+cx-font-helper.user.js linguist-generated=true
+font-samples/**/*.csv linguist-generated=true
+font-samples/source-han-1.000/* linguist-vendored=true
