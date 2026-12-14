@@ -73,7 +73,8 @@ async function checkPage({source,normal,report}) {
   const mark = '〔待核字〕';
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const ready = async (el, state='done') => {
-    for(let i=0;i<90;i++) {
+    // Headless virtual time can advance while the outline index is unpacking.
+    for(let i=0;i<400;i++) {
       if (el.getAttribute('data-cx-font-fix')===state) return;
       await wait(15);
     }
@@ -101,6 +102,79 @@ async function checkPage({source,normal,report}) {
   await Promise.resolve();
   assert(earlyTitle.textContent==='T '+mark && earlyOpt.textContent==='A '+mark,'no raw glyphs before font arrives');
   await check(earlyTitle,earlyOpt,{titleText:'T '+mark, optionText:'A '+mark});
+  // The hidden input belongs to this question, outside the encrypted title.
+  // Keep both labels and the intervening body in the very same text node.
+  let serial=0;
+  const chapter=(type,label,nested=false)=>{
+    const item=document.createElement('div');
+    item.className='TiMu';
+    item.innerHTML='<div class="Zy_TItle"><div class="clearfix"></div></div>' +
+      '<input type="hidden" id="answertype'+(++serial)+'" value="'+type+'">' +
+      '<ul><li class="before-after"><a class="after font-cxsecret"></a></li></ul>';
+    const title=item.querySelector('.clearfix'), option=item.querySelector('.after');
+    const owner=nested ? title.appendChild(document.createElement('span')) : title;
+    owner.classList.add('font-cxsecret');
+    owner.textContent=label+'向量'+source[1]+label;
+    option.textContent=label;
+    root.append(item);
+    return {title,owner,option,label};
+  };
+  const labels=[chapter(0,'【单选题】'),chapter(1,'【多选题】',true),chapter(2,'【填空题】'),
+    chapter(3,'【判断题】',true),chapter(7,'【计算题】')];
+  const conflict=chapter(0,'【判断题】'), unknown=chapter(0,'【单'+source[1]+'题】');
+  const maskedLabel='【'+mark.repeat(3)+'】', maskedBody=mark.repeat(3)+maskedLabel;
+  const split=chapter(0,'【单选题】');
+  split.title.innerHTML=' 2、【<span>单</span><b>选题】</b>'+mark;
+  split.option.textContent=maskedLabel;
+  const late=chapter(0,'【单选题】',true);
+  const lateItem=late.title.closest('.TiMu'), typeInput=lateItem.querySelector('input');
+  typeInput.remove();
+  const afterImage=chapter(0,'【单选题】');
+  afterImage.title.prepend(document.createElement('img'));
+  await Promise.resolve();
+  for (const {title,option,label} of labels) {
+    assert(title.textContent===label+maskedBody && option.textContent===maskedLabel,
+      'only the first type-matched chapter label survives before font arrival: '+label);
+  }
+  assert(conflict.title.textContent===maskedLabel+maskedBody,'a contradictory question type does not protect a label');
+  assert(unknown.title.textContent===maskedLabel+maskedBody,'never infer a partially encoded label from the input');
+  assert(split.title.textContent===' 2、【单选题】'+mark && split.option.textContent===maskedLabel,
+    'split header keeps pre-existing markers in the body and option intact');
+  assert(afterImage.title.textContent===maskedLabel+maskedBody,'a label after a picture is part of the body');
+  assert(late.title.textContent===maskedLabel+maskedBody,'missing type leaves the title unconfirmed');
+  lateItem.append(typeInput);
+  await Promise.resolve();
+  assert(late.title.textContent===late.label+maskedBody,'late type input rechecks only the original prefix');
+  // Let the helper's own preview mutations settle before each independent edit.
+  const typeId=typeInput.id;
+  await wait(10);
+  typeInput.removeAttribute('id');
+  await wait(10);
+  assert(late.title.textContent===maskedLabel+maskedBody,'removing the type identifier invalidates the prefix');
+  typeInput.id=typeId;
+  await wait(10);
+  assert(late.title.textContent===late.label+maskedBody,'assigning a type identifier rechecks the prefix');
+  const heading=late.title.parentElement;
+  heading.classList.remove('Zy_TItle');
+  await wait(10);
+  assert(late.title.textContent===maskedLabel+maskedBody,'a former heading loses the prefix exemption');
+  heading.classList.add('Zy_TItle');
+  await wait(10);
+  assert(late.title.textContent===late.label+maskedBody,'a restored heading rechecks the prefix');
+  const firstTitle=document.createElement('div');
+  firstTitle.className='clearfix';
+  heading.prepend(firstTitle);
+  await wait(10);
+  assert(late.title.textContent===maskedLabel+maskedBody,'only the first heading can keep a prefix');
+  firstTitle.remove();
+  await wait(10);
+  assert(late.title.textContent===late.label+maskedBody,'removing an earlier heading rechecks the remaining one');
+  typeInput.value='1';
+  await Promise.resolve();
+  assert(late.title.textContent===maskedLabel+maskedBody,'changing the question type invalidates the prefix');
+  const single=labels[0];
+  await check(single.title,single.option,{titleText:maskedBody,optionText:maskedLabel});
+  await check(single.title,single.option,{titleText:maskedBody,optionText:maskedLabel,formula:true});
   const copied=earlyOpt.cloneNode(true);
   root.append(copied);
   earlyTitle.firstChild.querySelector('[data-cx-readable]').firstChild.data='T '+source[2];
@@ -122,6 +196,18 @@ async function checkPage({source,normal,report}) {
   assert(!root.querySelector('.font-cxsecret'),'OCS selector empty after first observer turn');
   assert(el.textContent===normal+' / '+mark.repeat([...source].length) && anchor.textContent===mark.repeat([...source].length),'only covered glyphs masked during preparation');
   await ready(el);await ready(opt);
+  for (const {owner,title,option,label} of [...labels,conflict]) {
+    await ready(owner);
+    assert(title.textContent===label+'向量'+EXPECTED[1]+label && option.textContent===label,
+      'font arrival restores the chapter body and option: '+label);
+  }
+  const recoveredLabel='【单'+EXPECTED[1]+'题】';
+  assert(unknown.title.textContent===recoveredLabel+'向量'+EXPECTED[1]+recoveredLabel,
+    'the actual decoded glyph wins over the question type');
+  single.owner.classList.add('font-cxsecret');
+  await Promise.resolve();
+  assert(single.title.textContent===single.label+'向量'+EXPECTED[1]+single.label &&
+    !single.title.querySelector('[data-cx-preview]'),'repeated processing keeps the decoded title and both labels');
   assert(earlyTitle.textContent==='T '+EXPECTED[2],'edit while waiting survives');
   assert(copied.textContent==='A '+EXPECTED[0] && !copied.querySelector('[data-cx-preview]'),'clone of pending question preserves original');
   await check(el,anchor,{titleText:normal+' / '+EXPECTED,optionText:EXPECTED});
@@ -199,6 +285,11 @@ async function checkPage({source,normal,report}) {
     const mixed=question('值'+source.slice(0,3)+' + 2');
     style.textContent=rule(UNCERTAIN_FONT);
     await ready(mixed,'retained');
+    await ready(single.owner,'retained');
+    const uncertainLabel='【单'+mark+'题】';
+    assert(single.title.textContent===single.label+'向量'+mark+single.label &&
+      unknown.title.textContent===uncertainLabel+'向量'+mark+uncertainLabel,
+      'a genuinely uncertain glyph in the body or label remains marked');
     const safe='值'+EXPECTED[0]+mark+EXPECTED[2]+' + 2';
     assert(mixed.textContent===safe && mixed.innerText===safe && mixed.querySelector('[data-cx-preview]'),'only blank glyph marked');
     mixed.classList.add('font-cxsecret');

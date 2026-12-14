@@ -35,10 +35,10 @@
   "differencesFromSimulation": [],
   "scope": "在临时 Chrome 中运行发布包的 prepareFace 和 identify，逐字核对采纳来源和结果。测试只替换页面启动入口。",
   "limitations": "临时 TTF 与轮廓索引同源，不能代表其他字体、平台或章节。此项不测试页面写回。",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
   "sha256": {
-    "bundle": "4663211c605f1d706624fec8a3aaec79d4a25e288e46de9035e79a4ea4b953d4",
+    "bundle": "c67f03b85d8d52e721386392628c35ea8c07ccc9cec9b9bd489136e88099179e",
     "temporaryTTF": "33b9c2598f5c90b88ec127558c2b390c36dabd6de97c82df462b057325410909",
     "simulationCSV": "4952ac55c4c5d116842fdc11b4cbf2e0cba227fa8ed1596d70b2d2030bfb4b25"
   }

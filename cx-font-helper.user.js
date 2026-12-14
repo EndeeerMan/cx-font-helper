@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         超星字体校正（本地版）
 // @namespace    local.ocs-analysis.cx-font
-// @version      1.2.1
+// @version      1.2.2
 // @description  在超星题目页本地校正内嵌字体和纯数字选项的负号。优先匹配矢量轮廓，必要时用灰度识别。无需联网，不控制答题和课程进度。
 // @match        https://*.chaoxing.com/*work/doHomeWorkNew*
 // @match        https://*.chaoxing.com/*mooc2/work/dowork*
@@ -3500,6 +3500,15 @@ function runHelper(doc, loc) {
   const marker = 'data-cx-font-fix';
   const selector = '[' + marker + ']';
   const owner = '.font-cxsecret';
+  const titleSelector = '.Zy_TItle .clearfix';
+  const typeSelector = 'input[id^="answertype"]';
+  const structureSelector = typeSelector + ',.Zy_TItle,.clearfix';
+  // Only validate literal labels. OCS groups both 2 and 4 as completion.
+  const chapterTypes = {
+    0:['单选题'], 1:['多选题'], 2:['填空题','简答题'], 3:['判断题'], 4:['简答题','填空题'],
+    5:['名词解释'], 6:['论述题'], 7:['计算题'], 8:['其他题'], 9:['分录题'], 10:['资料题'],
+    11:['连线题'], 14:['完形填空'], 15:['阅读理解'], 20:['共用选项题']
+  };
   const skip = 'script,style,noscript,textarea,select,option,input,[contenteditable]:not([contenteditable="false"]),svg,math,mjx-container,.MathJax,.katex';
   if (doc.querySelector('style[data-cx-font-sheet]')) return;
   const processed = new WeakMap();
@@ -3521,7 +3530,7 @@ function runHelper(doc, loc) {
   function fallbackStyle() {
     if (styleNode?.isConnected || !doc.head) return;
     styleNode = doc.createElement('style');
-    styleNode.setAttribute('data-cx-font-sheet', '1.2.1');
+    styleNode.setAttribute('data-cx-font-sheet', '1.2.2');
     // A cloned title is read via textContent. The original glyphs may appear
     // in CSS-generated content, never in hidden text nodes or image URLs.
     styleNode.textContent =
@@ -3590,6 +3599,42 @@ function runHelper(doc, loc) {
     return inner.matches('[data-cx-readable]') && inner.parentElement?.matches('[data-cx-preview]') &&
       inner.childNodes.length === 1 && inner.parentElement.childNodes.length === 1 ? inner.parentElement : null;
   }
+  function originalText(node) {
+    const prev = processed.get(node);
+    if (prev?.rendered === node.data) return prev.raw;
+    // Cloning a pending question copies the preview but loses its WeakMap entry.
+    if (!prev && node.data.includes('〔待核字〕')) return previewOf(node)?.getAttribute('data-cx-preview') ?? node.data;
+    return node.data;
+  }
+
+  // While the font is missing, exempt only a verified header's character
+  // range, even if it spans inline elements or shares a node with the body.
+  function chapterPrefix(title, lengths) {
+    const item = title.closest('.TiMu');
+    if (!item || item.querySelector(titleSelector) !== title) return;
+    const inputs = item.querySelectorAll(typeSelector);
+    if (inputs.length !== 1 || inputs[0].closest('.TiMu') !== item) return;
+    const type = inputs[0].value.trim();
+    if (!Object.hasOwn(chapterTypes, type)) return;
+    const scan = doc.createTreeWalker(title, 5); // elements and text
+    let text = '';
+    const spans = [];
+    while (text.length < 64 && !text.includes('】')) {
+      const node = scan.nextNode();
+      if (!node) return;
+      if (node.nodeType === 1) {
+        // An image or other content before the label makes it ambiguous.
+        if (!node.matches('span,b,strong,i,em,u,font,small')) return;
+        continue;
+      }
+      const raw = originalText(node);
+      spans.push({node, start:text.length, size:raw.length});
+      text += raw.slice(0, 64 - text.length);
+    }
+    const match = /^\s*(?:\d{1,3}[.。、\s]\s*)?【([^】]{3,5})】/u.exec(text);
+    if (!match || !chapterTypes[type].includes(match[1])) return;
+    for (const {node,start,size} of spans) lengths.set(node, Math.min(size, match[0].length - start));
+  }
   function write(node, raw, rendered, uncertain) {
     const preview = previewOf(node);
     if (node.data !== rendered) node.data = rendered;
@@ -3635,20 +3680,25 @@ function runHelper(doc, loc) {
     if (!root.isConnected || !root.hasAttribute(marker) || root.closest(skip)) return;
     const coverage = task?.coverage;
     const face = task?.face;
-    const chars = new Set(), edits = [];
+    const chars = new Set(), edits = [], titles = new Set(), prefixes = new Map();
     const walker = doc.createTreeWalker(root, 4);
     for (let node; (node = walker.nextNode());) {
       const parent = node.parentElement;
       if (!parent || parent.closest(skip) || parent.closest(selector) !== root) continue;
-      const prev = processed.get(node);
-      // Some pages clone or serialize still-pending questions. Such a copy
-      // keeps the preview but loses the original node's WeakMap entry.
-      const copied = !prev && node.data.includes('〔待核字〕') ? previewOf(node) : null;
-      const raw = prev && prev.rendered === node.data ? prev.raw :
-        copied?.getAttribute('data-cx-preview') ?? node.data;
-      if (!prev && !raw.trim()) continue;
-      edits.push({node, raw});
-      for (const ch of raw) {
+      const raw = originalText(node);
+      if (!processed.has(node) && !raw.trim()) continue;
+      const title = !coverage && parent.closest(titleSelector);
+      if (title && !titles.has(title)) {
+        titles.add(title);
+        chapterPrefix(title, prefixes);
+      }
+      const start = prefixes.get(node) || 0;
+      const rest = raw.slice(start);
+      // A literal marker in imported text must not itself be masked again.
+      const units = rest.includes('〔待核字〕') ? rest.match(/〔待核字〕|./gsu) : rest;
+      edits.push({node, raw, start, units});
+      for (const ch of units) {
+        if (ch === '〔待核字〕') continue;
         // Until cmap is available, mask potential CJK and private-use codes.
         if (coverage ? coverage.has(ch.codePointAt(0)) : /[\p{Script=Han}\p{Co}]/u.test(ch)) chars.add(ch);
       }
@@ -3659,8 +3709,8 @@ function runHelper(doc, loc) {
     }
     let count = 0;
     for (const edit of edits) {
-      let rendered = '', uncertain = false;
-      for (const ch of edit.raw) {
+      let rendered = edit.raw.slice(0, edit.start), uncertain = false;
+      for (const ch of edit.units) {
         if (!chars.has(ch)) { rendered += ch; continue; }
         const guess = face?.map.get(ch);
         if (guess?.reliable) rendered += guess.ch;
@@ -3701,27 +3751,53 @@ function runHelper(doc, loc) {
     for (const root of batch) apply(root, active);
   }
 
+  function refreshRoots(scope) {
+    if (!scope) return;
+    const outer = scope.closest(selector);
+    if (outer) dirty.add(outer);
+    scope.querySelectorAll(selector).forEach(el => dirty.add(el));
+  }
+
   const observer = new MutationObserver(records => {
     for (const record of records) {
       const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
       if (record.type === 'attributes') {
         if (target?.matches(owner)) claim(target);
+        if (active?.coverage) continue;
+        if (record.attributeName === 'class') {
+          const before = (record.oldValue || '').split(/\s+/);
+          if (['TiMu','Zy_TItle','clearfix'].some(name => before.includes(name) !== target.classList.contains(name))) {
+            refreshRoots(target.closest('.TiMu') || target);
+          }
+        } else if (target.matches(typeSelector) ||
+            (record.attributeName === 'id' && target.matches('input') && record.oldValue?.startsWith('answertype'))) {
+          refreshRoots(target.closest('.TiMu')?.querySelector(titleSelector));
+        }
         continue;
       }
       if (target?.matches('style') && target !== styleNode) stylesChanged = true;
       const affected = target?.closest(selector);
       if (affected) dirty.add(affected);
+      if (!active?.coverage) refreshRoots(target?.closest(titleSelector));
       if (record.type === 'childList') {
         for (const node of record.addedNodes) if (node !== styleNode) collect(node);
         for (const node of record.removedNodes) {
           if (node.nodeType === 1 && (node.matches('style') || node.querySelector('style'))) stylesChanged = true;
+        }
+        // A streamed question can gain a type input or a new first heading.
+        // Revisit both the newly eligible title and any former first heading.
+        const item = target?.closest('.TiMu');
+        if (item && !active?.coverage && [...record.addedNodes, ...record.removedNodes].some(node =>
+          node.nodeType === 1 && (node.matches(structureSelector) || node.querySelector(structureSelector)))) {
+          refreshRoots(item);
         }
       }
     }
     if (doc.head && !styleNode?.isConnected && doc.querySelector(selector)) fallbackStyle();
     flush();
   });
-  observer.observe(doc, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['class']});
+  observer.observe(doc, {subtree:true, childList:true, characterData:true, attributeOldValue:true,
+    attributeFilter:['class','id','value']});
   if (doc.documentElement) collect(doc.documentElement);
   flush();
   doc.addEventListener('DOMContentLoaded', () => {

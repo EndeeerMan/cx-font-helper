@@ -2,11 +2,11 @@
 
 在浏览器本地识别学习通网页里的 `font-cxsecret` 字形，让页面上能确认的字也能按原意复制。脚本只处理文字，不答题、不提交表单、不改变课程进度。
 
-**[安装或更新 1.2.1](https://raw.githubusercontent.com/EndeeerMan/cx-font-helper/main/cx-font-helper.user.js)** · [查看源码](src/) · [查看测试结果](font-samples/README.md)
+**[安装或更新 1.2.2](https://raw.githubusercontent.com/EndeeerMan/cx-font-helper/main/cx-font-helper.user.js)** · [脚本文件](cx-font-helper.user.js) · [查看源码](src/) · [查看测试结果](font-samples/README.md)
 
 ## 使用
 
-1. 在已启用用户脚本管理器的浏览器中打开上方安装链接，核对名称「超星字体校正（本地版）」和版本，确认安装。
+1. 打开上方安装链接，或在用户脚本管理器中导入本地的 `cx-font-helper.user.js`。核对名称「超星字体校正（本地版）」和版本，确认安装或覆盖同名脚本。
 2. 保存正在编辑的内容，重新打开题目页。脚本在页面加载时自动运行，不需要 OCS、Python、API 密钥或调试端口。
 3. 遇到虚线提示时请核对页面原字形。复制出来的 `微〔待核字〕方程` 表示第二个字仍无法确定。尤其要留意否定词、数字、符号和仅差一字的选项。
 
@@ -22,6 +22,8 @@
 | 优先匹配轮廓 | 对 1,000 UPM 的静态 TrueType 字形，比对曲线上端点与 30,373 个参考字形。 |
 | 逐字回退 | 轮廓不支持或结果存疑时，用 16×16 和 24×24 两种灰度网格与 7,027 个候选字比较。 |
 | 显示与复制 | 确认后写回文本节点。无法确认时保留原字形预览，复制和提取用 `〔待核字〕` 标记。 |
+
+**1.2.2 的题型标签保护**在字体尚未就绪时，核对章节测验的题型编号和标题开头的明文标签。例如，单选题开头的 `【单选题】` 会保留明文，方便 OCS 正常提取。页面动态更换题型标识或调整标题顺序时，脚本会重新核对。若题型不符、缺少编号或字形本身无法确认，仍按原有流程识别。正文、选项和同一题里再次出现的标签不享受这项豁免。已有的 `〔待核字〕` 保留原样。
 
 **1.2.1 的负号修正**只针对 `li.before-after > .after` 中完整内容为破折号紧跟整数或小数的选项。例如 `—1` 会变成 `-1`。正文、数字范围、图片和公式保留原样。
 
@@ -53,4 +55,4 @@ python -B test/benchmark_integrated.py
 - [思源黑体 CN Normal 1.000](font-samples/source-han-1.000/) 用于生成轮廓索引和合成测试字体。保留 [Adobe 许可证](font-samples/source-han-1.000/LICENSE.txt)及 [CMap 中的声明](font-samples/source-han-1.000/UniSourceHanSansCN-UTF32-H)。
 - 灰度字形表来自 [OCS 的 FRB2 参考表](https://cdn.ocsjs.com/resources/font/font_ref_cx.bin)，随附 [OCS 许可证](OCS-LICENSE.txt)。
 
-[1.2.1 发布文件](cx-font-helper.user.js)的 SHA-256 为 `4663211c605f1d706624fec8a3aaec79d4a25e288e46de9035e79a4ea4b953d4`。
+[1.2.2 脚本文件](cx-font-helper.user.js)的 SHA-256 为 `c67f03b85d8d52e721386392628c35ea8c07ccc9cec9b9bd489136e88099179e`。

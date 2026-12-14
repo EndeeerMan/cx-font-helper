@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         超星字体校正（本地版）
 // @namespace    local.ocs-analysis.cx-font
-// @version      1.2.1
+// @version      1.2.2
 // @description  在超星题目页本地校正内嵌字体和纯数字选项的负号。优先匹配矢量轮廓，必要时用灰度识别。无需联网，不控制答题和课程进度。
 // @match        https://*.chaoxing.com/*work/doHomeWorkNew*
 // @match        https://*.chaoxing.com/*mooc2/work/dowork*

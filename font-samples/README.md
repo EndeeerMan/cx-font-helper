@@ -16,7 +16,7 @@
 | --- | ---: | ---: | ---: |
 | [灰度匹配基线](benchmark/source.json) | 7,003 | 3 | 21 |
 | [单独使用轮廓匹配](benchmark/outlines.json) | 6,990 | 0 | 37 |
-| [1.2.1 发布包实测](benchmark/integrated.json) | 7,023 | 0 | 4 |
+| [1.2.2 发布包实测](benchmark/integrated.json) | 7,023 | 0 | 4 |
 
 发布包在独立 Chrome 中通过轮廓直接确认 6,990 个字，灰度识别补充 33 个。待核的是 E（U+0045）、〜（U+301C）、－（U+FF0D）和 ～（U+FF5E）。每个结果和识别方式都与[离线组合实验](benchmark/outlines.csv)相符。[例外清单](benchmark/review.csv)可用于检查灰度基线的误认和待核项。CSV 中部分标点加了前导单引号，程序应读取码点列。
 
